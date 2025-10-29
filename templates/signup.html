@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <h2 class="mb-4 text-center">Create Your Account</h2>
+  
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}
+          <div class="text-danger small">{{ field.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+  </form>
+  
+  <div class="text-center mt-3">
+    <a href="{% url 'login' %}">Already have an account? Login</a>
+  </div>
+</div>
+{% endblock %}
